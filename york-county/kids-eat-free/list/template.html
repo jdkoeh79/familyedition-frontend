@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>York County Kids Eat Free List | Family Edition</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/scripts.js" defer></script>
+<style>
+body{background:#f7f8fa;padding-top:54px}
+
+
+.hero{background:#000;padding:108px 24px 99px;text-align:center;position:relative;overflow:hidden;min-height:0}
+.hero h1{font-size:clamp(24px,5vw,42px);line-height:1.1;letter-spacing:-.02em}
+.hero p{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.65;max-width:520px;margin:18px auto 0;}
+.hero-stat-row{display:flex;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.1)}
+.hero-stat{font-size:13px;font-weight:400;color:rgba(255,255,255,0.6);padding:0 24px}
+
+.filter-bar{background:#fff;border-bottom:1px solid #e8e8e6;position:sticky;top:54px;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.filter-inner{max-width:980px;margin:0 auto;padding:10px 24px 6px;display:flex;flex-direction:column;gap:8px}
+.filter-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-group{display:flex;align-items:center;gap:8px}
+.filter-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999;white-space:nowrap;flex-shrink:0}
+.filter-pills{display:flex;gap:5px;flex-wrap:wrap}
+.filter-btn{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1.5px solid #e8e8e6;background:#fff;color:#666;cursor:pointer;transition:all .15s;white-space:nowrap;outline:none;-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){.filter-btn:hover{border-color:#1C7FF2;color:#1C7FF2}}
+.filter-btn:focus-visible{outline:2px solid #1C7FF2;outline-offset:2px}
+.filter-btn.active{background:#1C7FF2;border-color:#1C7FF2;color:#fff}
+.filter-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.filter-count{font-size:12px;font-weight:500;color:#aaa;white-space:nowrap}
+.clear-btn{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;color:#1C7FF2;background:none;border:none;cursor:pointer;padding:0;display:none;white-space:nowrap}
+.back-top-btn{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;padding:6px 14px;border-radius:20px;border:1.5px solid #ccc;background:#e8e8e8;color:#555;cursor:pointer;white-space:nowrap;line-height:1;display:none;text-decoration:none;touch-action:manipulation;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.back-top-btn.visible{display:inline-block;animation:btnFadeIn .3s ease}
+@media(hover:hover) and (pointer:fine){.back-top-btn:hover{border:1.5px solid #555;color:#000;background:#f9f9f9}}
+@media(min-width:769px){.float-top-btn{display:none!important}}
+.clear-btn.show{display:block}
+.mobile-bar{display:none;align-items:center;gap:8px;padding:9px 16px}
+.filter-modal{display:none;position:fixed;inset:0;z-index:200}
+
+@media(max-width:768px){
+  .filter-inner{display:none}
+  .mobile-bar{display:flex}
+  .filter-modal{display:block;pointer-events:none}
+  .filter-modal.open{pointer-events:auto}
+  .filter-modal.open .filter-modal-backdrop{opacity:1}
+  .filter-modal.open .filter-modal-sheet{transform:translateY(0)}
+}
+.mobile-trigger-btn{font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;padding:7px 14px;border-radius:20px;border:1.5px solid #1C7FF2;background:#1C7FF2;color:#fff;cursor:pointer;display:flex;align-items:center;gap:5px;outline:none;-webkit-tap-highlight-color:transparent;transition:all .15s;flex-shrink:0}
+.mobile-trigger-btn .chevron{font-size:9px;display:inline-block;transition:transform .2s}
+.mobile-trigger-btn.open .chevron{transform:rotate(180deg)}
+.mobile-bar .filter-count{font-size:12px;font-weight:500;color:#aaa;white-space:nowrap;margin-left:auto}
+.mobile-bar .clear-btn{display:none;white-space:nowrap}
+.mobile-bar .clear-btn.show{display:block}
+.float-top-btn{position:fixed;right:21px;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:9px 18px}
+
+.filter-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.4);opacity:0;transition:opacity .25s}
+.filter-modal-sheet{position:absolute;bottom:0;left:0;right:0;background:#fff;border-radius:16px 16px 0 0;max-height:85vh;overflow-y:auto;transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+.filter-modal-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid #e8e8e6;position:sticky;top:0;background:#fff;z-index:1}
+.filter-modal-title{font-size:15px;font-weight:700;color:#000}
+.filter-modal-close{font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;color:#1C7FF2;background:none;border:none;cursor:pointer;padding:0}
+.filter-modal-body{padding:20px;display:flex;flex-direction:column;gap:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.filter-modal-body .filter-group{display:flex;flex-direction:column;align-items:center;gap:14px}
+.filter-modal-body .filter-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#999}
+.filter-modal-body .filter-pills{display:grid;gap:10px}
+.filter-modal-body .filter-btn{font-size:13px;padding:8px 16px;border-radius:20px}
+@keyframes count-empty{0%{color:#aaa;transform:scale(1)}40%{color:#e53e3e;transform:scale(1.2);font-weight:700}100%{color:#e53e3e;transform:scale(1);font-weight:700}}
+.filter-modal-header .filter-count.empty{animation:count-empty .65s ease forwards}
+.main{max-width:980px;margin:0 auto;padding:24px 24px 80px}
+
+.disclaimer{background:#fff;border:1.5px solid #e8e8e6;border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:13px;line-height:1.7;color:#555}
+.disclaimer strong{color:#000}
+.disclaimer a{color:#1C7FF2;font-weight:600;text-decoration:none}
+.verified-tag{display:inline-block;background:#e6f4ee;color:#1a7a4a;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.07em;text-transform:uppercase;margin-right:8px;vertical-align:middle}
+
+.featured-section{margin-bottom:40px}
+.featured-header{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid #1C7FF2}
+.featured-title{font-size:19px;font-weight:700;color:#000}
+
+.day-section{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-bottom:36px}
+.day-section.hidden{display:none}
+.day-header{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin-bottom:2px;padding-bottom:10px;border-bottom:2px solid #1C7FF2}
+.day-title{font-size:19px;font-weight:700;color:#000}
+.day-count{font-size:12px;font-weight:500;color:#aaa}
+
+.card{position:relative;background:#fff;border:1.5px solid #e8e8e6;border-radius:8px;overflow:hidden;transition:box-shadow .2s,transform .15s,border-color .15s}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px);border-color:#1C7FF2}
+.card.hidden{display:none}
+
+.feature-card{background:#1C7FF2 !important;border:none !important;border-radius:10px;margin-bottom:6px;overflow:hidden;transition:box-shadow .2s,transform .15s;box-shadow:0 4px 20px rgba(28,127,242,0.3)}
+.feature-card:hover{box-shadow:0 8px 28px rgba(28,127,242,0.5);transform:translateY(-2px)}
+.feature-label{padding:10px 18px 0;display:flex;align-items:center}
+.feature-label-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.2);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,255,255,0.35)}
+.feature-label-badge i{font-size:8px}
+.feature-card .card-main{padding:12px 18px 16px}
+.feature-card .card-name{color:#fff !important;font-size:17px !important;font-weight:700 !important}
+.feature-card .card-meta{color:rgba(255,255,255,0.75) !important;margin-top:2px}
+.feature-card .loc-badge{background:rgba(255,255,255,0.2) !important;color:#fff !important;border:none !important}
+.feature-card .badge{background:rgba(255,255,255,0.22) !important;color:#fff !important}
+.feature-card .website-btn{background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.5)}
+.feature-card .website-btn:hover{background:#fff;color:#1C7FF2;border-color:#fff}
+.feature-card .notes-btn{background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.5)}
+.feature-card .notes-btn:hover{background:rgba(255,255,255,0.25);border-color:#fff}
+.feature-card .notes-btn.open{background:#fff;color:#1C7FF2;border-color:#fff}
+.feature-card .notes-body{background:rgba(0,0,0,0.18);border-top:1px solid rgba(255,255,255,0.2)}
+.feature-card .notes-body p{color:rgba(255,255,255,0.9) !important}
+.feature-desc{font-size:13px;line-height:1.7;color:rgba(255,255,255,0.85);margin-top:10px;max-width:560px}
+.meta-day{font-size:12px;font-weight:700;color:rgba(255,255,255,0.9);background:rgba(255,255,255,0.18);padding:2px 8px;border-radius:10px}
+.card-meta .meta-day{color:rgba(255,255,255,0.9)}
+
+.card-main{padding:12px 14px;display:flex;flex-direction:column;align-items:stretch;min-height:185px;justify-content:space-between}
+.card-info{flex:1}
+.card-name-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card-name{font-size:15px;font-weight:600;color:#000;line-height:1.2}
+.loc-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#e53e3e;color:#fff;padding:3px 8px;border-radius:3px;white-space:nowrap;margin-top:3px}
+.meta-hours{display:flex;align-items:center;gap:4px}
+.meta-hours i{font-size:10px;color:#aaa}
+.meta-city{color:#888}
+.meta-day{font-size:11px;font-weight:600;color:#888}
+
+.card-meta{font-size:12px;color:#888;line-height:1.5;display:flex;flex-wrap:wrap;gap:10px;margin-top:3px;margin-bottom:6px;align-items:center}
+
+.card-right{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.card-badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.card-actions{display:flex;gap:6px;align-items:center;width:100%}
+.card-actions .action-btn{flex:1;text-align:center}
+.action-btn{font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;padding:6px 11px;border-radius:4px;cursor:pointer;white-space:nowrap;text-decoration:none;transition:all .15s;border:1.5px solid;line-height:1}
+.call-btn{background:#fff;color:#1a7a4a;border-color:#1a7a4a}
+.call-btn:hover{background:#1a7a4a;color:#fff}
+.website-btn{background:#fff;color:#1C7FF2;border-color:#1C7FF2}
+.website-btn:hover{background:#1C7FF2;color:#fff}
+.notes-btn{background:#fff;color:#555;border-color:#ccc;min-width:112px}
+.notes-btn:hover{border-color:#555;color:#000;background:#f9f9f9}
+.notes-btn.open{background:#555;color:#fff;border-color:#555}
+
+.badge{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.badge.free{background:#e6f4ee;color:#1a7a4a}
+.badge.cheap{background:#fff3e0;color:#b45309}
+.badge.age-badge{background:#f0f0f0;color:#555}
+.badge.age-badge.no-limit{background:#f0f0f0;color:#555}
+.badge.app-badge{background:#ede9fe;color:#5b21b6}
+.badge.everyday-badge{background:#dbeafe;color:#1e40af}
+.feature-card .badge.age-badge{background:rgba(255,255,255,0.22) !important;color:#fff !important}
+
+.notes-body{display:none}
+.notes-modal{display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:24px}
+.notes-modal.open{display:flex}
+.notes-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.45)}
+.notes-modal-box{position:relative;background:#fff;border-radius:12px;max-width:480px;width:100%;padding:24px;z-index:1;max-height:85vh;overflow-y:auto}
+.notes-modal-name-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+.notes-modal-name{font-size:18px;font-weight:700;color:#000;line-height:1.2}
+.notes-modal-close{background:none;border:none;cursor:pointer;font-size:20px;color:#aaa;padding:0;line-height:1;flex-shrink:0}
+.notes-modal-close:hover{color:#333}
+.notes-modal-meta{font-size:12px;color:#888;margin-top:4px;display:flex;flex-direction:column;gap:2px}
+.notes-modal-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.notes-modal-divider{border:none;border-top:1px solid #e8e8e6;margin:16px 0}
+.notes-modal-text{font-size:14px;line-height:1.75;color:#333;margin:0}
+
+.no-results{display:none;text-align:center;padding:60px 24px}
+.no-results h3{font-size:17px;font-weight:600;color:#333;margin-bottom:8px}
+.no-results p{font-size:14px;color:#888}
+
+
+.nl-cta{background:#1C7FF2;border-radius:8px;padding:36px;text-align:center;margin-top:14px}
+.nl-cta h3{font-size:21px;font-weight:700;color:#fff;margin-bottom:10px}
+.nl-cta p{font-size:15px;color:rgba(255,255,255,0.75);margin-bottom:22px;line-height:1.65}
+.nl-cta a{display:inline-block;background:#fff;color:#1C7FF2;font-size:14px;font-weight:700;padding:11px 26px;border-radius:4px;text-decoration:none;transition:opacity .15s}
+.nl-cta a:hover{opacity:.9}
+
+@media(max-width:860px){
+  .nav-links .nav-link{display:none}
+  .nav-burger{display:block}
+}
+@media(max-width:640px){
+  .feature-card .card-main{flex-wrap:wrap;gap:10px}
+  .hero{padding:36px 20px 32px}
+  .filter-btn{font-size:13px;padding:8px 16px}
+  .main{padding:18px 16px 60px}
+  .card-name-row{gap:2px 7px;margin-bottom:0}
+  .card-meta{margin-top:5px;margin-bottom:0}
+  .nl-cta{padding:26px 20px}
+}
+
+.feature-spotlight{margin-bottom:28px}
+.feature-spotlight .feature-card{
+  background:#1C7FF2 !important;border:none !important;
+  border-radius:12px;overflow:hidden;
+  box-shadow:0 6px 24px rgba(28,127,242,0.35);
+  transition:box-shadow .2s,transform .15s;
+  padding:0;
+}
+.feature-spotlight .feature-card:hover{box-shadow:0 10px 32px rgba(28,127,242,0.45);transform:translateY(-2px)}
+.feature-label{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 22px;
+}
+.feature-collapse-btn{
+  margin-left:auto;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);
+  color:#fff;font-size:18px;font-weight:300;line-height:1;width:26px;height:26px;
+  border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .15s;flex-shrink:0;font-family:monospace;
+}
+.feature-collapse-btn:hover{background:rgba(255,255,255,0.28)}
+.feature-star{font-size:13px;color:rgba(255,255,255,0.7)}
+.feature-label-text{
+  font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);
+}
+.feature-body{padding:0 22px 22px}
+.feature-name{font-size:22px;font-weight:700;color:#fff;letter-spacing:-.01em;margin-bottom:5px}
+.feature-meta{font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:12px}
+.feature-desc{font-size:14px;line-height:1.75;color:rgba(255,255,255,0.9);max-width:600px}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <img src="https://familyedition.co/assets/FE-Bird-White.png" alt="">
+    <img src="https://familyedition.co/assets/FE-Logo-W-W.png" alt="Family Edition">
+  </a>
+  <div class="nav-links">
+    <button class="nav-link" onclick="shareOrCopy(this)">Share This</button>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSchun2HZNAPojRCHjRBljzOSzBNTi7YXDT4NN2-dvvvZyCA-Q/viewform?usp=publish-editor" class="nav-link" target="_blank">Submit a Deal</a>
+    <span class="nav-divider"></span>
+    <a href="/york-county" class="nav-link nav-emphasize">Get the Newsletter</a>
+  </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="hero">
+  <span class="kicker-pill">Verified Every Month</span>
+  <h1>York County <em>Kids Eat Free</em> List</h1>
+  <p>Researched, verified, and up-to-date. We call and check every single month so you never show up to find out it's not free.</p>
+  <div class="hero-stat-row">
+    <div class="hero-stat">Last Verified <strong style="color:#fff;font-weight:700">{{ meta.last_verified }}</strong></div>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <div class="filter-row">
+      <div class="filter-group">
+        <span class="filter-label">Day</span>
+        <div class="filter-pills" id="day-pills">
+          <button class="filter-btn active" data-filter="day" data-value="all" onclick="setDay('all',this)">All</button>
+          <button class="filter-btn" data-filter="day" data-value="monday" onclick="setDay('monday',this)">Mon</button>
+          <button class="filter-btn" data-filter="day" data-value="tuesday" onclick="setDay('tuesday',this)">Tue</button>
+          <button class="filter-btn" data-filter="day" data-value="wednesday" onclick="setDay('wednesday',this)">Wed</button>
+          <button class="filter-btn" data-filter="day" data-value="thursday" onclick="setDay('thursday',this)">Thu</button>
+          <button class="filter-btn" data-filter="day" data-value="friday" onclick="setDay('friday',this)">Fri</button>
+          <button class="filter-btn" data-filter="day" data-value="saturday" onclick="setDay('saturday',this)">Sat</button>
+          <button class="filter-btn" data-filter="day" data-value="sunday" onclick="setDay('sunday',this)">Sun</button>
+        </div>
+      </div>
+      <div class="filter-group" style="margin-left:20px">
+        <span class="filter-label">Price</span>
+        <div class="filter-pills">
+          <button class="filter-btn" data-special="free" onclick="toggleSpecial('free',this)">Free</button>
+          <button class="filter-btn" data-special="cheap" onclick="toggleSpecial('cheap',this)">Cheap</button>
+        </div>
+      </div>
+      <div class="filter-right">
+        <button class="back-top-btn" onclick="scrollToListTop()">Top</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <div class="filter-group">
+        <span class="filter-label">Age</span>
+        <div class="filter-pills" id="age-pills"></div>
+      </div>
+      <div class="filter-group" style="margin-left:20px">
+        <span class="filter-label">Kids per Adult</span>
+        <div class="filter-pills" id="kpa-pills">
+          <button class="filter-btn" data-filter="kpa" data-kpa="1" onclick="setKpa('1',this)">1</button>
+          <button class="filter-btn" data-filter="kpa" data-kpa="2" onclick="setKpa('2',this)">2</button>
+          <button class="filter-btn" data-filter="kpa" data-kpa="3plus" onclick="setKpa('3plus',this)">3+</button>
+        </div>
+      </div>
+      <div class="filter-right">
+        <button class="clear-btn" id="clear-btn" onclick="clearAll()">Clear</button>
+        <span class="filter-count" id="filter-count">{{ restaurants|length }} of {{ restaurants|length }} spots</span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-bar">
+    <button class="mobile-trigger-btn" id="mobile-trigger" onclick="toggleModal()">Filters <span class="chevron">&#9660;</span></button>
+    <button class="clear-btn" onclick="clearAll()">Clear</button>
+    <span class="filter-count">{{ restaurants|length }} of {{ restaurants|length }} spots</span>
+  </div>
+</div>
+<button class="back-top-btn float-top-btn">Top</button>
+
+<div class="filter-modal" id="filter-modal">
+  <div class="filter-modal-backdrop" onclick="closeModal()"></div>
+  <div class="filter-modal-sheet">
+    <div class="filter-modal-header">
+      <span class="filter-modal-title">Filters</span>
+      <span class="filter-count" style="flex:1;font-size:14px;font-weight:500;color:#555;text-align:center">{{ restaurants|length }} of {{ restaurants|length }} spots</span>
+      <button class="filter-modal-close" onclick="closeModal()">Done</button>
+    </div>
+    <div class="filter-modal-body">
+      <div class="filter-group">
+        <span class="filter-label">Day</span>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-filter="day" data-value="all" onclick="setDay('all',this)">All</button>
+          <button class="filter-btn" data-filter="day" data-value="monday" onclick="setDay('monday',this)">Mon</button>
+          <button class="filter-btn" data-filter="day" data-value="tuesday" onclick="setDay('tuesday',this)">Tue</button>
+          <button class="filter-btn" data-filter="day" data-value="wednesday" onclick="setDay('wednesday',this)">Wed</button>
+          <button class="filter-btn" data-filter="day" data-value="thursday" onclick="setDay('thursday',this)">Thu</button>
+          <button class="filter-btn" data-filter="day" data-value="friday" onclick="setDay('friday',this)">Fri</button>
+          <button class="filter-btn" data-filter="day" data-value="saturday" onclick="setDay('saturday',this)">Sat</button>
+          <button class="filter-btn" data-filter="day" data-value="sunday" onclick="setDay('sunday',this)">Sun</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Age</span>
+        <div class="filter-pills" id="age-pills-modal"></div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Price</span>
+        <div class="filter-pills">
+          <button class="filter-btn" data-special="free" onclick="toggleSpecial('free',this)">Free</button>
+          <button class="filter-btn" data-special="cheap" onclick="toggleSpecial('cheap',this)">Cheap</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Kids per Adult</span>
+        <div class="filter-pills" id="kpa-pills-modal">
+          <button class="filter-btn" data-filter="kpa" data-kpa="1" onclick="setKpa('1',this)">1</button>
+          <button class="filter-btn" data-filter="kpa" data-kpa="2" onclick="setKpa('2',this)">2</button>
+          <button class="filter-btn" data-filter="kpa" data-kpa="3plus" onclick="setKpa('3plus',this)">3+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes-modal" id="notes-modal">
+  <div class="notes-modal-backdrop" onclick="closeNotesModal()"></div>
+  <div class="notes-modal-box" onclick="closeNotesModal()">
+    <div class="notes-modal-name-row">
+      <span class="notes-modal-name"></span>
+      <button class="notes-modal-close" onclick="closeNotesModal()">&#x2715;</button>
+    </div>
+    <div class="notes-modal-loc"></div>
+    <div class="notes-modal-meta"></div>
+    <div class="notes-modal-badges"></div>
+    <hr class="notes-modal-divider">
+    <p class="notes-modal-text"></p>
+  </div>
+</div>
+
+<div class="main">
+
+<div class="feature-spotlight">
+  <div class="feature-card">
+    <div class="feature-label">
+      <span class="feature-star">&#9733;</span>
+      <span class="feature-label-text">Family Edition Favorite</span>
+      <button class="feature-collapse-btn" onclick="toggleFeature(this)" aria-label="Collapse">&minus;</button>
+    </div>
+    <div class="feature-body" id="feature-body">
+      <div class="feature-name">{{ featured.name }}</div>
+      <div class="feature-meta">{{ featured.meta }}</div>
+      <p class="feature-desc">{{ featured.description }}</p>
+    </div>
+  </div>
+</div>
+
+  <div class="disclaimer">
+    <span class="verified-tag">Last Verified {{ meta.last_verified }}</span>
+    <strong>We personally researched every single deal on this page.</strong> We called restaurants, confirmed all the details, double checked the fine print, and talked to some super cool people along the way. But we&#39;re only human and things change all the time so if you see something that looks wrong, let us know by emailing us at <a href="mailto:contact@familyedition.co">contact@familyedition.co</a> and we&#39;ll get it fixed ASAP.
+  </div>
+
+  <div id="list-container">
+{% set ns = namespace(card_id=0) %}
+{% set days = [
+  ("monday", "Monday"),
+  ("tuesday", "Tuesday"),
+  ("wednesday", "Wednesday"),
+  ("thursday", "Thursday"),
+  ("friday", "Friday"),
+  ("saturday", "Saturday"),
+  ("sunday", "Sunday")
+] %}
+{% for day_id, day_name in days %}
+  {%- set day_list = [] %}
+  {%- for r in restaurants %}{% if day_id in r.days %}{% set _ = day_list.append(r) %}{% endif %}{% endfor %}
+<div class="day-section" id="day-{{ day_id }}">
+  <div class="day-header"><span class="day-title">{{ day_name }}</span><span class="day-count">{{ day_list|length }} spots</span></div>
+  {% for r in day_list %}
+  {%- set bid = "b" ~ ns.card_id %}
+  {%- set nid = "n" ~ ns.card_id %}
+  {%- set ns.card_id = ns.card_id + 1 %}
+<div class="card" data-days="{{ r.days|join(' ') }}" data-city="{{ r.city_filter }}" data-free="{{ r.free|lower }}" data-kids-per-adult="{{ r.kids_per_adult if r.kids_per_adult is not none else '' }}" data-max-age="{{ r.max_age }}">
+  <div class="card-main">
+    <div class="card-info">
+      <div class="card-name-row"><span class="card-name">{{ r.name }}</span></div>
+      {% if r.loc_badge %}<span class="loc-badge">{{ r.loc_badge }}</span>{% endif %}
+      {% if r.time_lines %}
+      <div class="card-meta" style="flex-direction:column;gap:2px;align-items:flex-start;">
+        <span class="meta-city">{{ r.city_display }}</span>
+        {% for line in r.time_lines %}<span class="meta-hours">{{ line }}</span>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="card-meta" style="flex-direction:column;gap:2px;align-items:flex-start;">
+        <span class="meta-city">{{ r.city_display }}</span>
+        {% if r.start_time %}<span class="meta-hours">{{ r.start_time }}{% if r.end_time %}&ndash;{{ r.end_time }}{% endif %}</span>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="card-right">
+      <div class="card-badges">{% if r.app %}<span class="badge app-badge">App</span>{% endif %}{% if r.every_day %}<span class="badge everyday-badge">Every Day</span>{% endif %}{% if r.free %}<span class="badge free">FREE</span>{% else %}<span class="badge cheap">{{ r.price }}</span>{% endif %}<span class="badge age-badge{% if r.max_age == 'none' %} no-limit{% endif %}">{{ r.age_display }}</span></div>
+      <div class="card-actions">
+        <button class="notes-btn action-btn" id="{{ bid }}" onclick="openNotesModal('{{ nid }}',this.closest('.card'))">Read Our Notes</button>
+        <a href="{{ r.website }}" target="_blank" rel="noopener" class="action-btn website-btn">Visit Website</a>
+      </div>
+    </div>
+  </div>
+  <div class="notes-body" id="{{ nid }}"><p>{{ r.notes }}</p></div>
+</div>
+  {% endfor %}
+</div>
+{% endfor %}
+  </div>
+
+  <div class="no-results" id="no-results">
+    <h3>No spots match your filters.</h3>
+    <p>Try a different day or clear your filters to see all {{ restaurants|length }} of {{ restaurants|length }} spots.</p>
+  </div>
+
+</div>
+
+<div class="share-block">
+  <div>
+    <p><strong>Know a York County parent who needs this?</strong> Share this page instead of screenshotting it. They'll always have the most up-to-date version of our kids eat free list, and they might just find their new favorite newsletter in the process.</p>
+    <p class="share-note">Know a spot we missed? <a href="https://docs.google.com/forms/d/e/1FAIpQLSchun2HZNAPojRCHjRBljzOSzBNTi7YXDT4NN2-dvvvZyCA-Q/viewform?usp=publish-editor" target="_blank">Submit it here</a>.</p>
+  </div>
+  <button class="share-btn" onclick="shareOrCopy(this)" data-url="https://familyedition.co/york-county/kids-eat-free/list">Share This Page</button>
+</div>
+
+  <section class="cta-section blue">
+  <div class="inner">
+  <span class="cta-kicker">Still here? Good.</span>
+  <h2>Get the list. Stay for the newsletter.</h2>
+  <p>Drop your email. We&#39;ll show up a couple times a week with the best stuff happening in York County. Free, always.</p>
+  <div class="form-wrap">
+    <div class="form-row">
+      <input type="email" id="guide-email" placeholder="Your email address" autocomplete="email" required>
+      <button id="guide-submit-btn" onclick="handleSubmit('guide-email','guide-submit-btn','guide-message')">Send Me the List</button>
+    </div>
+    <div id="guide-message" class="msg-div" style="color:#fff;"></div>
+    <p class="form-legal">By grabbing this totally free list, you&#39;re opting in to receive the also totally free York County Family Edition newsletter, written just for you by a couple of your neighbors. No spam, ever. Unsubscribe anytime.</p>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 <a href="/">Family Edition</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/tos">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@familyedition.co">contact@familyedition.co</a></p>
+  <img src="https://assets.cdn.filesafe.space/3jbgNKoHPfHg6AHaWxeh/media/69b60ee80c9f1e3862fdd0ec.png" alt="" class="footer-bird">
+</footer>
+
+<script>
+function showMessage(msgId, text, type) {
+  const msg = document.getElementById(msgId);
+  msg.textContent = text;
+  msg.className = 'msg-div ' + type;
+  msg.style.display = 'block';
+}
+
+function handleSubmit(emailId, btnId, msgId) {
+  const email = document.getElementById(emailId).value.trim();
+  const btn = document.getElementById(btnId);
+  const msg = document.getElementById(msgId);
+  msg.style.display = 'none';
+  msg.className = 'msg-div';
+  if(!email){ showMessage(msgId, 'Please enter your email address.', 'error'); return; }
+  btn.disabled=true; btn.textContent='Subscribing\u2026';
+  fetch('https://api.'+window.location.hostname+'/subscribe',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:'subscribe',email,list_id:'york-county',source:'kids-eat-free-list'})
+  })
+  .then(r=>r.json().then(b=>({status:r.status,b})))
+  .then(({status})=>{
+    if(status===200){
+      window.location.href='/thank-you?list=york-county';
+    } else if(status===409){
+      showMessage(msgId,'That address is already subscribed.','error');
+    } else if(status===400){
+      showMessage(msgId,'Please enter a valid email address.','error');
+    } else {
+      showMessage(msgId,'Something went wrong. Please try again or contact us at contact@familyedition.co.','error');
+    }
+  })
+  .catch(()=>{ showMessage(msgId,'Something went wrong. Please try again or contact us at contact@familyedition.co.','error'); })
+  .finally(()=>{ btn.disabled=false; btn.textContent='Send Me the List'; });
+}
+
+function toggleFeature(btn) {
+  const body = document.getElementById('feature-body');
+  const card = document.querySelector('.feature-spotlight .feature-card');
+  const collapsed = body.style.display === 'none';
+  body.style.display = collapsed ? '' : 'none';
+  card.style.paddingBottom = collapsed ? '' : '0';
+  btn.textContent = collapsed ? '\u2212' : '+';
+}
+
+function openNotesModal(notesId, cardEl) {
+  const modal = document.getElementById('notes-modal');
+  modal.querySelector('.notes-modal-name').textContent = cardEl.querySelector('.card-name').textContent;
+  const locBadge = cardEl.querySelector('.loc-badge');
+  modal.querySelector('.notes-modal-loc').innerHTML = locBadge ? locBadge.outerHTML : '';
+  const metaEl = modal.querySelector('.notes-modal-meta');
+  metaEl.innerHTML = '';
+  cardEl.querySelectorAll('.card-meta span').forEach(s => {
+    const d = document.createElement('span'); d.textContent = s.textContent; metaEl.appendChild(d);
+  });
+  modal.querySelector('.notes-modal-badges').innerHTML = cardEl.querySelector('.card-badges').innerHTML;
+  modal.querySelector('.notes-modal-text').textContent = document.getElementById(notesId).querySelector('p').textContent;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeNotesModal() {
+  document.getElementById('notes-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+let activeDay = 'all', filterFree = false, filterCheap = false;
+let activeAge = null, filterKpa = null;
+// @ts-ignore
+const TOTAL_SPOTS = {{ restaurants|length }}; // eslint-disable-line
+
+function applyFilters(){
+  const days = document.querySelectorAll('.day-section');
+  days.forEach(sec => {
+    const day = sec.id.replace('day-','');
+    let secVisible = 0;
+    sec.querySelectorAll('.card').forEach(card => {
+      let show = true;
+      if(activeDay !== 'all' && day !== activeDay) show = false;
+      if(filterFree && card.dataset.free !== 'true') show = false;
+      if(filterCheap && card.dataset.free !== 'false') show = false;
+      if(filterKpa !== null){
+        const kpa = card.dataset.kidsPerAdult;
+        if(!kpa) show = false;
+        else if(filterKpa === '1' && kpa !== '1') show = false;
+        else if(filterKpa === '2' && kpa !== '2') show = false;
+        else if(filterKpa === '3plus' && kpa !== 'unlimited'){
+          const n = parseInt(kpa); if(isNaN(n) || n < 3) show = false;
+        }
+      }
+      if(activeAge !== null){
+        const maxAge = card.dataset.maxAge;
+        if(maxAge !== 'none' && parseInt(maxAge) < activeAge) show = false;
+      }
+      card.classList.toggle('hidden', !show);
+      if(show) secVisible++;
+    });
+    sec.classList.toggle('hidden', secVisible === 0);
+    const el = sec.querySelector('.day-count');
+    if(el) el.textContent = secVisible + ' spot' + (secVisible !== 1 ? 's' : '');
+  });
+
+  const seen = new Set();
+  document.querySelectorAll('.card:not(.hidden)').forEach(c => {
+    seen.add(c.querySelector('.card-name') ? c.querySelector('.card-name').textContent : c.dataset.days);
+  });
+  const n = seen.size;
+  const countText = n + ' of ' + TOTAL_SPOTS + ' spots';
+  document.querySelectorAll('.filter-count').forEach(el => el.textContent = countText);
+  const modalCount = document.querySelector('.filter-modal-header .filter-count');
+  if(modalCount){
+    if(n === 0){ modalCount.classList.remove('empty'); void modalCount.offsetWidth; modalCount.classList.add('empty'); }
+    else{ modalCount.classList.remove('empty'); }
+  }
+  document.getElementById('no-results').style.display = document.querySelectorAll('.card:not(.hidden)').length === 0 ? 'block' : 'none';
+  const anyActive = activeDay !== 'all' || filterFree || filterCheap || filterKpa !== null || activeAge !== null;
+  document.querySelectorAll('.clear-btn').forEach(el => el.classList.toggle('show', anyActive));
+  const trigger = document.getElementById('mobile-trigger');
+  if(trigger) trigger.classList.toggle('active', anyActive);
+}
+
+function scrollToListTop(){
+  const container = document.getElementById('list-container');
+  if(!container) return;
+  const nav = document.querySelector('.nav');
+  const filterBar = document.querySelector('.filter-bar');
+  const offset = (nav ? nav.offsetHeight : 0) + (filterBar ? filterBar.offsetHeight : 0) + 12;
+  window.scrollTo({top: container.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth'});
+}
+
+function setDay(value, btn){
+  if(value !== 'all' && activeDay === value){
+    activeDay = 'all';
+    document.querySelectorAll('[data-filter="day"]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('[data-value="all"]').forEach(b => b.classList.add('active'));
+  } else {
+    document.querySelectorAll('[data-filter="day"]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll(`[data-filter="day"][data-value="${value}"]`).forEach(b => b.classList.add('active'));
+    activeDay = value;
+  }
+  applyFilters();
+  scrollToListTop();
+  btn.blur();
+}
+
+function toggleSpecial(type, btn){
+  if(type === 'free'){
+    filterFree = !filterFree;
+    if(filterFree){ filterCheap = false; document.querySelectorAll('[data-special="cheap"]').forEach(b => b.classList.remove('active')); }
+    document.querySelectorAll('[data-special="free"]').forEach(b => b.classList.toggle('active', filterFree));
+  }
+  if(type === 'cheap'){
+    filterCheap = !filterCheap;
+    if(filterCheap){ filterFree = false; document.querySelectorAll('[data-special="free"]').forEach(b => b.classList.remove('active')); }
+    document.querySelectorAll('[data-special="cheap"]').forEach(b => b.classList.toggle('active', filterCheap));
+  }
+  applyFilters();
+  scrollToListTop();
+  btn.blur();
+}
+
+function setKpa(value, btn){
+  document.querySelectorAll('[data-filter="kpa"]').forEach(b => b.classList.remove('active'));
+  if(filterKpa === value){
+    filterKpa = null;
+  } else {
+    document.querySelectorAll(`[data-filter="kpa"][data-kpa="${value}"]`).forEach(b => b.classList.add('active'));
+    filterKpa = value;
+  }
+  applyFilters();
+  scrollToListTop();
+  btn.blur();
+}
+
+function setAge(threshold, btn){
+  document.querySelectorAll('[data-filter="age"]').forEach(b => b.classList.remove('active'));
+  if(activeAge === threshold){
+    activeAge = null;
+  } else {
+    document.querySelectorAll(`[data-filter="age"][data-threshold="${threshold}"]`).forEach(b => b.classList.add('active'));
+    activeAge = threshold;
+  }
+  applyFilters();
+  scrollToListTop();
+  btn.blur();
+}
+
+function clearAll(){
+  activeDay='all'; filterFree=false; filterCheap=false; filterKpa=null; activeAge=null;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-value="all"]').forEach(b => b.classList.add('active'));
+  applyFilters();
+  scrollToListTop();
+}
+
+function toggleModal(){
+  const modal = document.getElementById('filter-modal');
+  const trigger = document.getElementById('mobile-trigger');
+  const open = !modal.classList.contains('open');
+  modal.classList.toggle('open', open);
+  trigger.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+
+function closeModal(){
+  document.getElementById('filter-modal').classList.remove('open');
+  document.getElementById('mobile-trigger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function shareOrCopy(btn){
+  const url = 'https://familyedition.co/kids-eat-free';
+  if(navigator.share){ navigator.share({title:'York County Kids Eat Free List',text:'30+ places kids eat free in York County.',url}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(url).then(()=>{ if(btn){ const o=btn.textContent; btn.textContent='Link Copied!'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent=o; btn.classList.remove('copied'); },2500); } }); }
+}
+
+function initScrollIndicators(){
+  document.querySelectorAll('.filter-inner .filter-pills').forEach(pills => {
+    const group = pills.closest('.filter-group');
+    if(group.querySelector('.scroll-track')) return;
+    const track = document.createElement('div');
+    track.className = 'scroll-track';
+    const thumb = document.createElement('div');
+    thumb.className = 'scroll-thumb';
+    track.appendChild(thumb);
+    group.appendChild(track);
+
+    function update(){
+      const ratio = pills.clientWidth / pills.scrollWidth;
+      thumb.style.width = (ratio * 100) + '%';
+      thumb.style.left = ((pills.scrollLeft / pills.scrollWidth) * 100) + '%';
+      track.style.display = ratio >= 1 ? 'none' : '';
+    }
+    pills.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update, {passive:true});
+    update();
+  });
+}
+
+let _wasNarrow = window.innerWidth <= 640;
+window.addEventListener('resize', function(){
+  const isNarrow = window.innerWidth <= 640;
+  if(isNarrow && !_wasNarrow) initScrollIndicators();
+  _wasNarrow = isNarrow;
+}, {passive:true});
+
+function initAgePills(){
+  const ageSet = new Set();
+  document.querySelectorAll('.card[data-max-age]').forEach(card => {
+    if(card.dataset.maxAge !== 'none') ageSet.add(parseInt(card.dataset.maxAge));
+  });
+  const breakpoints = Array.from(ageSet).sort((a, b) => a - b);
+  const containers = [document.getElementById('age-pills'), document.getElementById('age-pills-modal')];
+  containers.forEach(container => {
+    if(!container) return;
+    breakpoints.forEach((bp, i) => {
+      const prev = breakpoints[i - 1];
+      const label = i === 0 ? bp + ' & Under' : (prev + 1 === bp ? String(bp) : (prev + 1) + '–' + bp);
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn';
+      btn.dataset.filter = 'age';
+      btn.dataset.threshold = bp;
+      btn.textContent = label;
+      btn.addEventListener('click', () => setAge(bp, btn));
+      container.appendChild(btn);
+    });
+  });
+}
+
+function initModalGrid(){
+  document.querySelectorAll('.filter-modal-body .filter-pills').forEach(pills => {
+    const cols = pills.id === 'kpa-pills-modal'
+      ? pills.children.length
+      : Math.max(2, Math.ceil(pills.children.length / 2));
+    pills.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  });
+}
+
+function positionFloatTop(){
+  const floatBtn = document.querySelector('.float-top-btn');
+  if(!floatBtn) return;
+  const nav = document.querySelector('.nav');
+  const filterBar = document.querySelector('.filter-bar');
+  floatBtn.style.top = ((nav ? nav.offsetHeight : 0) + (filterBar ? filterBar.offsetHeight : 0) + 10) + 'px';
+}
+let _scrollSettleTimer = null;
+function updateBackToTop(){
+  const container = document.getElementById('list-container');
+  if(!container) return;
+  const nav = document.querySelector('.nav');
+  const filterBar = document.querySelector('.filter-bar');
+  const offset = (nav ? nav.offsetHeight : 0) + (filterBar ? filterBar.offsetHeight : 0);
+  const pastTop = container.getBoundingClientRect().top < offset;
+
+  // Desktop button: update immediately on scroll
+  document.querySelectorAll('.back-top-btn:not(.float-top-btn)').forEach(btn => {
+    btn.classList.toggle('visible', pastTop);
+  });
+
+  // Float button: hide during scroll, show only after scroll settles
+  const floatBtn = document.querySelector('.float-top-btn');
+  if(floatBtn){
+    floatBtn.classList.remove('visible');
+    clearTimeout(_scrollSettleTimer);
+    _scrollSettleTimer = setTimeout(function(){
+      const stillPastTop = container.getBoundingClientRect().top < offset;
+      floatBtn.classList.toggle('visible', stillPastTop);
+    }, 150);
+  }
+}
+window.addEventListener('scroll', updateBackToTop, {passive:true});
+window.addEventListener('resize', positionFloatTop);
+
+document.addEventListener('DOMContentLoaded', function(){
+  const ei = document.getElementById('guide-email');
+  if(ei) ei.addEventListener('keydown', e => { if(e.key==='Enter') handleSubmit('guide-email','guide-submit-btn','guide-message'); });
+  const floatBtn = document.querySelector('.float-top-btn');
+  if(floatBtn) floatBtn.addEventListener('click', scrollToListTop);
+  initScrollIndicators();
+  initAgePills();
+  initModalGrid();
+  positionFloatTop();
+  updateBackToTop();
+});
+</script>
+</body>
+</html>

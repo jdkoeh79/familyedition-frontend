@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Family Edition The Newsletter Your Neighborhood Needs">
+<meta property="og:description" content="Free, local, and written by your neighbors. Family Edition is the weekly newsletter for families who want to know what's actually happening in their city.">
+<meta property="og:url" content="https://familyedition.co">
+<title>Family Edition Your Neighborhood Newsletter</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/scripts.js" defer></script>
+<style>
+:root{
+  --blue:#1C7FF2;
+  --blue-dark:#1568d4;
+  --black:#000;
+}
+/* ── NAV ── */
+.nav{transition:box-shadow .2s}
+.nav.scrolled{box-shadow:0 4px 20px rgba(0,0,0,.2)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;min-height:100svh;padding:120px 24px 80px}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:.4;
+}
+.hero h1{
+  font-size:clamp(36px,7vw,64px);
+  font-weight:700;color:#fff;
+  line-height:1.05;letter-spacing:-.03em;
+  max-width:860px;
+  text-wrap:balance;
+  animation:fadeUp .5s .1s ease both;opacity:0;
+}
+.hero-actions{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  margin-top:44px;
+  animation:fadeUp .5s .3s ease both;opacity:0;
+}
+/* ── TICKER ── */
+.ticker{
+  background:var(--blue);padding:12px 0;overflow:hidden;
+  display:flex;gap:0;
+}
+.ticker-track{
+  display:flex;gap:40px;white-space:nowrap;
+  animation:ticker 25s linear infinite;
+}
+.ticker-track span{
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.85);
+  display:flex;align-items:center;gap:10px;
+}
+.ticker-track span::before{content:'★';font-size:9px;opacity:.6}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.what-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:0;border:1.5px solid #e8e8e6;border-radius:10px;overflow:hidden;
+  margin-top:64px;
+}
+.what-item{
+  padding:32px 28px;border-right:1.5px solid #e8e8e6;
+  transition:background .2s;
+}
+.what-item:last-child{border-right:none}
+.what-item:hover{background:#f7f8fa}
+.what-num{
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue);margin-bottom:14px;display:block;
+}
+.what-item h3{font-size:17px;font-weight:700;margin-bottom:8px;line-height:1.2}
+.what-item p{font-size:13px;line-height:1.7;color:rgba(0,0,0,0.5)}
+
+/* ── EDITIONS ── */
+.state-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:64px;margin-bottom:24px}
+.state-btn{font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;padding:6px 16px;border-radius:20px;border:1.5px solid #e8e8e6;background:#fff;color:#666;cursor:pointer;transition:all .15s}
+.state-btn:hover{border-color:var(--blue);color:var(--blue)}
+.state-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.editions-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px;margin-bottom:20px;
+}
+.edition-card{
+  background:#fff;border:1.5px solid #e8e8e6;border-radius:10px;
+  padding:24px;text-decoration:none;color:var(--black);
+  transition:box-shadow .2s,transform .15s,border-color .15s;
+  display:block;position:relative;overflow:hidden;
+}
+.edition-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.08);transform:translateY(-2px);border-color:var(--blue)}
+.edition-card.live::before{
+  content:'LIVE';position:absolute;top:16px;right:16px;
+  background:#e6f4ee;color:#1a7a4a;font-size:9px;font-weight:700;
+  letter-spacing:.1em;padding:3px 8px;border-radius:10px;
+}
+.edition-card.coming::before{
+  content:'COMING SOON';position:absolute;top:16px;right:16px;
+  background:#f0f0f0;color:#888;font-size:9px;font-weight:700;
+  letter-spacing:.1em;padding:3px 8px;border-radius:10px;
+}
+.edition-city{font-size:19px;font-weight:700;margin-bottom:4px;line-height:1.1}
+.edition-region{font-size:12px;color:rgba(0,0,0,0.45);font-weight:500;margin-bottom:14px}
+.edition-desc{font-size:13px;line-height:1.6;color:rgba(0,0,0,0.5)}
+.edition-cta{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;color:var(--blue);margin-top:14px;
+  text-decoration:none;
+}
+
+
+.request-form{display:flex;flex-direction:column;gap:10px}
+.request-input-city{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);
+  border-radius:6px;padding:0 18px;height:52px;
+  font-family:'Poppins',sans-serif;font-size:14px;color:#fff;
+  width:100%;
+}
+.request-input-city::placeholder{color:rgba(255,255,255,.3)}
+.request-input-city:focus{outline:none;border-color:rgba(28,127,242,.6)}
+#req-btn{width:100%;height:52px;background:#1C7FF2;color:#fff;border:none;border-radius:6px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s}
+#req-btn:hover{background:#1568d4}
+#request-msg{display:none;font-size:13px;font-weight:600;color:#fff;text-align:center;margin-top:8px}
+
+/* ── ADVERTISE ── */
+.advertise-inner{
+  max-width:960px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:32px;flex-wrap:wrap;
+}
+.advertise-text p{font-size:15px;color:rgba(0,0,0,.5);line-height:1.65;max-width:480px}
+#advertise h3{display:inline-block;max-width:340px;}
+
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:24px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:#fff;border-radius:12px;max-width:480px;width:100%;
+  padding:40px;position:relative;
+  animation:modalIn .25s ease both;
+}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{
+  position:absolute;top:16px;right:16px;
+  background:none;border:none;cursor:pointer;
+  font-size:20px;color:#aaa;line-height:1;padding:4px 8px;
+}
+.modal-close:hover{color:#000}
+.modal-kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;display:block}
+.modal h3{font-size:24px;font-weight:700;margin-bottom:10px;line-height:1.2}
+.modal p{font-size:14px;line-height:1.7;color:rgba(0,0,0,.55);margin-bottom:24px}
+.modal-form{display:flex;flex-direction:column;gap:10px}
+.modal-input{
+  border:1.5px solid #e8e8e6;border-radius:6px;
+  padding:12px 16px;font-family:'Poppins',sans-serif;font-size:14px;
+  width:100%;transition:border-color .15s;
+}
+.modal-input:focus{outline:none;border-color:var(--blue)}
+.modal-submit{background:var(--blue);color:#fff;border:none;border-radius:4px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;padding:13px;cursor:pointer;transition:background .15s;width:100%}
+.modal-submit:hover{background:var(--blue-dark)}
+#modal-msg{display:none;font-size:13px;font-weight:600;color:var(--blue);text-align:center;margin-top:8px}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nav-links .nav-link{display:none}
+  .nav-burger{display:block}
+  .what-grid{grid-template-columns:1fr}
+  .what-item{border-right:none;border-bottom:1.5px solid #e8e8e6}
+  .what-item:last-child{border-bottom:none}
+  .advertise-inner{flex-direction:column;text-align:center}
+  .advertise-text p{max-width:100%}
+  #advertise h3{display:inline-block;max-width:280px;}
+  footer{flex-direction:column;align-items:center;text-align:center;padding:20px}
+}
+@media(max-width:480px){
+  .hero{padding-left:40px;padding-right:40px}
+  .hero h1{font-size:36px}
+  .hero-sub{margin-top:16px}
+  .hero-actions{flex-direction:column;align-items:center;margin-top:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <img src="https://familyedition.co/assets/FE-Bird-White.png" alt="">
+    <img src="https://familyedition.co/assets/FE-Logo-W-W.png" alt="Family Edition">
+  </a>
+  <div class="nav-links">
+    <a href="#editions" class="nav-link" onclick="document.getElementById('editions').scrollIntoView({behavior:'smooth'});return false;">Editions</a>
+    <a href="#request" class="nav-link" onclick="document.getElementById('request').scrollIntoView({behavior:'smooth'});return false;">Request Your City</a>
+    <span class="nav-divider"></span>
+    <button class="nav-link nav-emphasize" onclick="openModal()">Advertise</button>
+  </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grain"></div>
+  <div class="kicker-pill">Your Favorite Family Newsletter</div>
+  <h1>A local newsletter you'll <em>actually</em> want to read.</h1>
+  <p class="hero-sub">Family Edition is your free, local newsletter written by your neighbors. We find the stuff worth leaving your house for, the news that actually matters, and the local gems you'd otherwise miss.</p>
+  <div class="hero-actions">
+    <a href="#editions" class="btn-primary" onclick="document.getElementById('editions').scrollIntoView({behavior:'smooth'});return false;">Find Your Edition</a>
+    <a href="#request" class="btn-ghost" onclick="document.getElementById('request').scrollIntoView({behavior:'smooth'});return false;">Request Your City</a>
+  </div>
+  <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Free. Always.</span>
+    <span>Written by your neighbors</span>
+    <span>Events worth showing up for</span>
+    <span>School news that matters</span>
+    <span>Local deals &amp; discounts</span>
+    <span>Furry Friend of the Week</span>
+    <span>Free. Always.</span>
+    <span>Written by your neighbors</span>
+    <span>Events worth showing up for</span>
+    <span>School news that matters</span>
+    <span>Local deals &amp; discounts</span>
+    <span>Furry Friend of the Week</span>
+  </div>
+</div>
+
+<!-- WHAT WE DO -->
+<section class="section" id="about">
+  <div class="inner">
+    <span class="section-kicker">What we do</span>
+    <h2>We're just everyday people who love our community.</h2>
+    <p>Family Edition started because families deserved a better resource for what's happening in their own backyard. We're parents and community members who wanted something genuinely useful in our inboxes. So we built it, and we're bringing it to cities everywhere.</p>
+    <div class="what-grid">
+      <div class="what-item">
+        <span class="what-num">01</span>
+        <h3>We're hyper-local</h3>
+        <p>Every edition covers one city. We don't write about what's happening three counties over. If it's not near you, it's not in the email.</p>
+      </div>
+      <div class="what-item">
+        <span class="what-num">02</span>
+        <h3>We'll be free forever</h3>
+        <p>Always free to read. Supported by local businesses who want to reach families in their community, not advertisers chasing eyeballs.</p>
+      </div>
+      <div class="what-item">
+        <span class="what-num">03</span>
+        <h3>Written by neighbors</h3>
+        <p>Every edition is written specifically for your community. The events, the schools, the local spots that matter to you.</p>
+      </div>
+      <div class="what-item">
+        <span class="what-num">04</span>
+        <h3>We don't spam you</h3>
+        <p>We show up in your inbox a couple times a week with the good stuff. Never spammy. Always worth opening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITIONS -->
+<section class="section off" id="editions">
+  <div class="inner">
+    <span class="section-kicker">Our editions</span>
+    <h2>Find yours.</h2>
+    <p>We're growing. Here's where Family Edition is live, written by one of your neighbors. Family Edition is coming to a city near you, soon.</p>
+    <div class="state-filter" id="state-filter">
+      <button class="state-btn active" onclick="filterState('all',this)">All</button>
+      <button class="state-btn" onclick="filterState('SC',this)">South Carolina</button>
+      <button class="state-btn" onclick="filterState('NC',this)">North Carolina</button>
+      <button class="state-btn" onclick="filterState('GA',this)">Georgia</button>
+      <button class="state-btn" onclick="filterState('TN',this)">Tennessee</button>
+      <button class="state-btn" onclick="filterState('VA',this)">Virginia</button>
+    </div>
+    <div class="editions-grid">
+
+      <a href="/york-county" class="edition-card live" data-state="SC">
+        <div class="edition-city">York County</div>
+        <div class="edition-region">Rock Hill &amp; Fort Mill, SC</div>
+        <div class="edition-desc">Weekend events, school calendars, kids eat free deals, and more for families in Rock Hill, Fort Mill, and all of York County.</div>
+        <div class="edition-cta">Read this edition →</div>
+      </a>
+
+      <div class="edition-card coming" data-state="all">
+        <div class="edition-city">Your City?</div>
+        <div class="edition-region">Could be anywhere</div>
+        <div class="edition-desc">We're actively looking for the next city. Know a community that deserves its own Family Edition? Tell us below.</div>
+        <a href="#request" class="edition-cta" onclick="document.getElementById('request').scrollIntoView({behavior:'smooth'});return false;">Request your city →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REQUEST YOUR CITY -->
+<section class="cta-section dark" id="request">
+  <div class="inner">
+    <span class="cta-kicker">Coming soon to a city near you</span>
+    <h2>Is <em>your</em> city next?</h2>
+    <p>We're growing and we're looking for the right communities to launch in. Drop your city and email and we'll let you know when Family Edition lands near you.</p>
+    <form class="request-form form-wrap" onsubmit="submitRequest(event)" style="max-width:380px">
+      <input class="request-input-city" type="text" id="req-city" placeholder="Your city (e.g. Charlotte, NC)" required>
+      <input class="request-input-city" type="email" id="req-email" placeholder="Your email address" required>
+      <button type="submit" id="req-btn">Notify Me</button>
+    </form>
+    <div id="request-msg"></div>
+    <p class="form-legal">No spam. We'll only email you when your city launches.</p>
+  </div>
+</section>
+
+<!-- ADVERTISE -->
+<section class="section" id="advertise">
+  <div class="advertise-inner">
+    <div class="advertise-text">
+      <span class="section-kicker">For local businesses</span>
+      <h3>Reach the families in your community.</h3>
+      <p>Family Edition readers are local, engaged, and actively looking for places to spend time and money with their kids. Sponsoring an edition puts your business right in front of them in a newsletter they actually open.</p>
+    </div>
+    <button class="btn-dark" onclick="openModal()">Get in Touch</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <a href="/">Family Edition</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/tos">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@familyedition.co">contact@familyedition.co</a></p>
+  <img src="https://assets.cdn.filesafe.space/3jbgNKoHPfHg6AHaWxeh/media/69b60ee80c9f1e3862fdd0ec.png" alt="" class="footer-bird">
+</footer>
+
+<!-- ADVERTISE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <span class="modal-kicker">Advertise with Family Edition</span>
+    <h3>Let's talk about reaching your community.</h3>
+    <p>Tell us a little about your business and the city you're in. We'll reach out with everything you need to know about sponsoring an edition.</p>
+    <form class="modal-form" onsubmit="submitModal(event)">
+      <input class="modal-input" type="text" id="m-name" placeholder="Your name" required>
+      <input class="modal-input" type="text" id="m-biz" placeholder="Business name" required>
+      <input class="modal-input" type="email" id="m-email" placeholder="Email address" required>
+      <input class="modal-input" type="text" id="m-city" placeholder="City you want to reach" required>
+      <button type="submit" class="modal-submit" id="m-btn">Send My Info</button>
+    </form>
+    <div id="modal-msg"></div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+// Modal
+function openModal(){ document.getElementById('modal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); document.body.style.overflow=''; }
+function closeModalOutside(e){ if(e.target === document.getElementById('modal')) closeModal(); }
+
+// Request city form
+function submitRequest(e){
+  e.preventDefault();
+  const city = document.getElementById('req-city').value.trim();
+  const email = document.getElementById('req-email').value.trim();
+  const btn = document.getElementById('req-btn');
+  const msg = document.getElementById('request-msg');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  // Send via Formspree-style mailto endpoint
+  const subject = encodeURIComponent('City Request: ' + city);
+  const body = encodeURIComponent('City: ' + city + '\nEmail: ' + email);
+  fetch('https://formsubmit.co/ajax/mycity@familyedition.co', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+    body: JSON.stringify({
+      city: city,
+      email: email,
+      _subject: 'City Request: ' + city,
+      _replyto: email
+    })
+  })
+  .catch(() => {})
+  .finally(() => {
+    msg.style.display = 'block';
+    msg.style.color = 'rgba(255,255,255,0.8)';
+    msg.textContent = "We’ve got " + city + " on the list! We’ll let you know when Family Edition lands near you.";
+    document.getElementById('req-city').value = '';
+    document.getElementById('req-email').value = '';
+    btn.textContent = 'Notify Me';
+    btn.disabled = false;
+  });
+}
+
+// Advertise modal form
+function submitModal(e){
+  e.preventDefault();
+  const btn = document.getElementById('m-btn');
+  const msg = document.getElementById('modal-msg');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  const data = {
+    name: document.getElementById('m-name').value,
+    business: document.getElementById('m-biz').value,
+    email: document.getElementById('m-email').value,
+    city: document.getElementById('m-city').value,
+  };
+  fetch('https://api.' + window.location.hostname + '/advertise-inquiry', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(data)
+  })
+  .catch(() => {})
+  .finally(() => {
+    msg.style.display = 'block';
+    msg.textContent = "Got it! We'll be in touch soon.";
+    btn.textContent = 'Send My Info';
+    btn.disabled = false;
+  });
+}
+
+function filterState(state, btn){
+  document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.edition-card').forEach(card => {
+    const cs = card.dataset.state;
+    card.style.display = (state === 'all' || cs === 'all' || cs === state) ? '' : 'none';
+  });
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+</script>
+
+</body>
+</html>

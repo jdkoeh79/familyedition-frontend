@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="York County Family Edition — Free Weekly Newsletter">
+<meta property="og:description" content="The free newsletter for Rock Hill and Fort Mill families. Weekend events, school calendars, local deals, and more. Written by your neighbors.">
+<meta property="og:url" content="https://familyedition.co/york-county">
+<meta name="twitter:card" content="summary_large_image">
+<title>Subscribe Free | York County Family Edition</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+/* HERO — full viewport height, vertically centered */
+.hero{min-height:100vh;min-height:100svh;padding-top:54px;padding-bottom:48px}
+
+/* HERO — radial glow */
+/* WHAT YOU GET */
+.get-list{margin-top:32px;display:flex;flex-direction:column;gap:0}
+.get-item{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid #e8e8e6}
+.get-item:last-child{border-bottom:none}
+.get-icon{width:36px;height:36px;background:#1C7FF2;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;flex-shrink:0;margin-top:2px}
+.get-body h3{font-size:15px;font-weight:600;color:#000;margin-bottom:4px;line-height:1.2}
+.get-body p{font-size:14px;line-height:1.6;color:#666;margin:0}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid #e8e8e6;border-radius:10px;overflow:hidden;margin-top:36px}
+.about-col{padding:36px 32px}
+.about-col.dark{background:#000}
+.about-col.dark h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:12px;line-height:1.2}
+.about-col.dark p{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.65);margin:0}
+.about-col.light h3{font-size:20px;font-weight:700;color:#000;margin-bottom:12px;line-height:1.2}
+.about-col.light p{font-size:14px;line-height:1.7;color:#555;margin:0}
+
+/* BONUS */
+.bonus{background:#000;border-radius:10px;padding:32px;margin-top:36px}
+.bonus h3{font-size:18px;font-weight:700;color:#fff;margin-bottom:10px;line-height:1.2}
+.bonus p{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.65);margin:0}
+
+/* GIFT BLOCK */
+.gift-block{background:#000;padding:40px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.gift-block-text{max-width:720px}
+.gift-block h3{font-size:22px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px}
+.gift-block p{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.65);margin:0}
+.gift-block .gift-note{font-size:12px;line-height:1.6;color:rgba(255,255,255,0.35);margin-top:12px}
+.gift-block .gift-note a{color:#1C7FF2;font-weight:600;text-decoration:none}
+
+@media(max-height:700px){
+  .hero{padding-top:48px}
+}
+@media(max-width:640px){
+  .about-grid{grid-template-columns:1fr}
+  .bonus{padding:24px 20px}
+  .gift-block{padding:52px 20px}
+}
+@media(max-width:860px) and (min-width:641px){
+  .about-col{padding:28px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <img src="https://familyedition.co/assets/FE-Bird-White.png" alt="">
+    <img src="https://familyedition.co/assets/FE-Logo-W-W.png" alt="Family Edition">
+  </a>
+  <div class="nav-links">
+    <a href="/york-county/kids-eat-free" class="nav-link">Get Our Kids Eat Free List</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="kicker-pill">The Local Good Stuff</span>
+  <h1>York County's<br><em>Family Edition.</em></h1>
+  <p class="hero-sub">York County's most loved family newsletter.<br>Written for you by a couple of your neighbors.<br>Landing in your inbox a few times a week.</p>
+  <div class="form-wrap">
+    <div class="form-row">
+      <input type="email" id="email" placeholder="Your email address" autocomplete="email" required>
+      <button id="submit-btn" onclick="handleSubmit('email','submit-btn','message')">Subscribe Free</button>
+    </div>
+    <div id="message" class="msg-div"></div>
+    <p class="form-legal">By subscribing you're opting in to the free York County Family Edition newsletter, written just for you by a couple of your neighbors. No spam, ever. Unsubscribe anytime.</p>
+  </div>
+  <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section off">
+  <div class="inner">
+    <span class="section-kicker">What You Get</span>
+    <h2>Everything your family needs to know, a couple times a week.</h2>
+    <p>We make sure you know about all the stuff that actually matters to you. We curate only the best things happening in York County so that you never miss out on a free event, an important school update, or a deal worth knowing about.</p>
+
+    <div class="get-list">
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="get-body">
+          <h3>Weekend events</h3>
+          <p>The best family-friendly things happening Friday through Sunday, organized and ready to go.</p>
+        </div>
+      </div>
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-school"></i></div>
+        <div class="get-body">
+          <h3>School calendar alerts</h3>
+          <p>Early dismissals, no-school days, and important deadlines for Rock Hill Schools and Fort Mill Schools, every week.</p>
+        </div>
+      </div>
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-tag"></i></div>
+        <div class="get-body">
+          <h3>Local deals and discounts</h3>
+          <p>Kids eat free spots, family deals, and exclusive discounts just for our readers.</p>
+        </div>
+      </div>
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-star"></i></div>
+        <div class="get-body">
+          <h3>Exclusive reader perks</h3>
+          <p>Discounts and offers you won't find anywhere else, reserved only for Family Edition subscribers.</p>
+        </div>
+      </div>
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-paw"></i></div>
+        <div class="get-body">
+          <h3>Furry Friend of the Week</h3>
+          <p>A local shelter animal that needs a home. Every single issue. Your kids will love it.</p>
+        </div>
+      </div>
+      <div class="get-item">
+        <div class="get-icon"><i class="fa-solid fa-map-pin"></i></div>
+        <div class="get-body">
+          <h3>Hyper-local coverage</h3>
+          <p>Rock Hill. Fort Mill. York County. That's it. We cover where you live and nothing else.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="section">
+  <div class="inner">
+    <span class="section-kicker">Who We Are</span>
+    <h2>Written by your neighbors.</h2>
+
+    <div class="about-grid">
+      <div class="about-col dark">
+        <h3>Just everyday people.</h3>
+        <p>Family Edition started because families in York County deserved a better resource for what's happening in their own backyard. We're passionate about this community and the families in it, and we're committed to keeping this newsletter useful, honest, and free.</p>
+      </div>
+      <div class="about-col light">
+        <h3>Free forever, always local.</h3>
+        <p>Family Edition is free and always will be. We're supported by local businesses who sponsor sections of the newsletter, but we never let sponsors influence what we cover or how we cover it. What you read is what we'd tell a friend.</p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="gift-block">
+  <div class="gift-block-text">
+    <span class="section-kicker" style="margin-bottom:12px">Free Gift</span>
+    <h3>And you get a free gift when you subscribe.</h3>
+    <p>As our thank you for your support, every new York County Family Edition subscriber gets instant access to our York County Kids Eat Free List with over 30 places where your kids can eat for free in Rock Hill, Fort Mill and all of York County, personally verified and updated every single month.</p>
+    <p class="gift-note">Already a subscriber and know a spot we missed? <a href="https://docs.google.com/forms/d/e/1FAIpQLSchun2HZNAPojRCHjRBljzOSzBNTi7YXDT4NN2-dvvvZyCA-Q/viewform?usp=publish-editor" target="_blank"><span class="wrap-together">Submit it here</span></a>.</p>
+  </div>
+  <a href="/york-county/kids-eat-free" class="btn-primary">View the Kids Eat Free List &rarr;</a>
+</div>
+
+<!-- BOTTOM CTA -->
+<section class="cta-section blue">
+  <div class="inner">
+    <span class="cta-kicker">Still here? Good.</span>
+    <h2>Your neighbors are already here. Join them.</h2>
+    <p>Drop your email and we'll show up a couple times a week with the best stuff happening in York County.</p>
+    <div class="form-wrap">
+      <div class="form-row">
+        <input type="email" id="email2" placeholder="Your email address" autocomplete="email" required>
+        <button id="submit-btn2" onclick="handleSubmit('email2','submit-btn2','message2')">Subscribe Free</button>
+      </div>
+      <div id="message2" class="msg-div" style="color:#fff"></div>
+      <p class="form-legal">By subscribing you're opting in to the free York County Family Edition newsletter, written just for you by a couple of your neighbors. No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 <a href="/">Family Edition</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/tos">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@familyedition.co">contact@familyedition.co</a></p>
+  <img src="https://assets.cdn.filesafe.space/3jbgNKoHPfHg6AHaWxeh/media/69b60ee80c9f1e3862fdd0ec.png" alt="" class="footer-bird">
+</footer>
+
+<script>
+    function handleSubmit(emailId, btnId, msgId) {
+        const email = document.getElementById(emailId).value.trim();
+        const btn = document.getElementById(btnId);
+        const msg = document.getElementById(msgId);
+
+        msg.style.display = 'none';
+        msg.className = 'msg-div';
+
+        if (!email) {
+            showMessage(msgId, 'Please enter your email address.', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Subscribing\u2026';
+
+        const apiUrl = `https://api.${window.location.hostname}/subscribe`;
+
+        fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'subscribe', email, list_id: 'york-county', source: 'organic' }),
+        })
+        .then(res => res.json().then(body => ({ status: res.status, body })))
+        .then(({ status }) => {
+            if (status === 200) {
+                window.location.href = '/thank-you?list=york-county';
+            } else if (status === 409) {
+                showMessage(msgId, 'That address is already subscribed.', 'error');
+            } else if (status === 400) {
+                showMessage(msgId, 'Please enter a valid email address.', 'error');
+            } else {
+                showMessage(msgId, 'Something went wrong. Please try again or contact us at contact@familyedition.co.', 'error');
+            }
+        })
+        .catch(() => {
+            showMessage(msgId, 'Something went wrong. Please try again or contact us at contact@familyedition.co.', 'error');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Subscribe Free';
+        });
+    }
+
+    function showMessage(msgId, text, type) {
+        const msg = document.getElementById(msgId);
+        msg.textContent = text;
+        msg.className = `msg-div ${type}`;
+        msg.style.display = 'block';
+    }
+
+    document.getElementById('email').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleSubmit('email', 'submit-btn', 'message');
+    });
+
+    document.getElementById('email2').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleSubmit('email2', 'submit-btn2', 'message2');
+    });
+</script>
+<script src="/assets/scripts.js"></script>
+</body>
+</html>

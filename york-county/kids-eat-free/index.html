@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta property="og:title" content="York County's Ultimate Kids Eat Free Guide">
+<meta property="og:description" content="30+ places kids eat free in Rock Hill, Fort Mill and beyond. Organized by day, personally researched, updated every month. Grab your free copy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://familyedition.co/kids-eat-free">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="York County's Ultimate Kids Eat Free Guide">
+<meta name="twitter:description" content="30+ places kids eat free in Rock Hill and Fort Mill. Free guide, updated monthly.">
+
+<title>York County's Ultimate Kids Eat Free Guide | Family Edition</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/scripts.js" defer></script>
+<style>
+/* HERO — tighter padding on this page, trust bar sits below */
+.hero { padding: 54px 24px 48px; min-height: 100vh; min-height: 100svh; }.hero h1 { font-size: clamp(36px, 7vw, 64px); max-width: 740px; }
+.hero-cheap { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.35); margin-top: 14px; display: block; }
+
+/* TRUST BAR */
+.trust { background: #1C7FF2; padding: 0; display: flex; flex-wrap: wrap; }
+.trust-item { flex: 1; min-width: 200px; padding: 22px 24px; border-right: 1px solid rgba(255,255,255,0.15); font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); line-height: 1.5; }
+.trust-item:last-child { border-right: none; }
+.trust-item .trust-icon { font-size: 20px; color: #fff; margin-bottom: 10px; display: block; }
+.trust-item strong { color: #fff; font-weight: 700; display: block; margin-bottom: 4px; }
+
+/* SHARE BLOCK */
+
+/* DAY PILLS */
+.day-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.day-pill { background: #000; color: #fff; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 4px; display: flex; align-items: center; gap: 8px; }
+.day-pill .cnt { background: #1C7FF2; color: #fff; font-size: 14px; font-weight: 700; padding: 2px 9px; border-radius: 3px; min-width: 28px; text-align: center; }
+
+/* DAY STRIP */
+.day-strip-wrap { margin-top: 40px; }
+.day-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 15px; }
+.day-card { background: radial-gradient(ellipse at 50% 110%, rgba(28,127,242,.35) 0%, transparent 70%), #000; border: 1.5px solid #222; border-radius: 8px; padding: 12px 8px; text-align: center; }
+.day-card-name { font-size: 10px; font-weight: 700; color: #fff; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 6px; }
+.day-card-count { font-size: 28px; font-weight: 700; color: #1C7FF2; line-height: 1; }
+.day-card-label { font-size: 10px; color: #fff; margin-top: 4px; }
+
+/* NEWSLETTER HYPE */
+.newsletter-hype { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid #e8e8e6; border-radius: 8px; overflow: hidden; margin-top: 40px; }
+.hype-left { background: #1C7FF2; padding: 36px 32px; }
+.hype-left h3 { font-size: 22px; font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 12px; }
+.hype-left p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.75); margin: 0; max-width: none; }
+.hype-right { background: #fff; padding: 36px 32px; }
+.hype-right h3 { font-size: 22px; font-weight: 700; color: #000; line-height: 1.2; margin-bottom: 12px; }
+.hype-right ul { list-style: none; padding: 0; margin-top: 12px; }
+.hype-right ul li { font-size: 14px; line-height: 1.7; color: #333; padding-left: 16px; position: relative; margin-bottom: 4px; }
+.hype-right ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; background: #1C7FF2; border-radius: 50%; }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 40px; }
+.testi { background: #fff; border: 1.5px solid #e8e8e6; border-radius: 8px; padding: 26px; }
+.testi-quote { font-size: 15px; font-weight: 400; font-style: italic; line-height: 1.7; color: #000; margin-bottom: 16px; }
+.testi-who { font-size: 11px; font-weight: 600; color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
+
+@media (max-height: 700px) {
+  .hero { padding-top: 48px; }
+}
+@media (max-width: 640px) {
+  .nav-links .nav-link { display: none; }
+  .nav-burger { display: block; }
+  .hero-sub { font-size: 15px; }
+  .trust { flex-direction: column; }
+  .trust-item { min-width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 20px 24px; display: grid; grid-template-columns: 32px minmax(80px, min(118px, 30%)) 1fr; gap: 0 14px; align-items: start; }
+  .trust-item:last-child { border-bottom: none; }
+  .trust-icon { font-size: 18px; margin-bottom: 0; padding-top: 2px; }
+  .trust-item strong { margin-bottom: 2px; }
+  .day-pills { grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 20px; }
+  .day-pill { font-size: 12px; padding: 7px 14px; }
+  .day-strip { grid-template-columns: repeat(12, 1fr); }
+  .day-strip .day-card { grid-column: span 3; }
+  .day-strip .day-card:nth-child(n+5) { grid-column: span 4; }
+  .day-card-count { font-size: 22px; }
+  .newsletter-hype { grid-template-columns: 1fr; }
+  .hype-left { padding: 28px 24px; }
+  .hype-left h3 { font-size: 19px; }
+  .hype-right { padding: 28px 24px; }
+  .hype-right h3 { font-size: 18px; }
+  .testi-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+  .testi { padding: 20px; }
+  .testi-quote { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .day-strip { grid-template-columns: repeat(6, 1fr); }
+  .day-strip .day-card { grid-column: span 2; }
+  .day-strip .day-card:nth-child(n+4) { grid-column: span 3; }
+}
+@media (max-width: 860px) and (min-width: 641px) {
+  .hype-left { padding: 28px 24px; }
+  .hype-right { padding: 28px 24px; }
+  .testi-grid { grid-template-columns: 1fr 1fr; }
+  .trust { flex-direction: column; }
+  .trust-item { min-width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 20px 24px; display: grid; grid-template-columns: 32px minmax(80px, min(118px, 30%)) 1fr; gap: 0 14px; align-items: start; }
+  .trust-item:last-child { border-bottom: none; }
+  .trust-icon { font-size: 18px; margin-bottom: 0; padding-top: 2px; }
+  .trust-item strong { margin-bottom: 2px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav-logo">
+    <img src="https://familyedition.co/assets/FE-Bird-White.png" alt="">
+    <img src="https://familyedition.co/assets/FE-Logo-W-W.png" alt="Family Edition">
+  </a>
+  <div class="nav-links">
+    <button onclick="shareOrCopy(this)" class="nav-link">Share This</button>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSchun2HZNAPojRCHjRBljzOSzBNTi7YXDT4NN2-dvvvZyCA-Q/viewform?usp=publish-editor" class="nav-link">Submit a Deal</a>
+  </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero">
+  <span class="kicker-pill">Rock Hill &amp; Fort Mill</span>
+  <h1>30+ Places Kids Eat<br> <em>FREE</em> in York County.</h1>
+  <p class="hero-sub">We personally verify and update this list every single month so that you never show up to find out it stopped being free.</p>
+
+
+  <div class="form-wrap">
+    <div class="form-row">
+      <input type="email" id="email" placeholder="Your email address" autocomplete="email" required>
+      <button id="submit-btn" onclick="handleSubmit('email', 'submit-btn', 'message')">Send Me the List</button>
+    </div>
+    <div id="message" class="msg-div"></div>
+    <p class="form-legal">By grabbing this totally free list, you're opting in to receive the also totally free York County Family Edition newsletter, written just for you by a couple of your neighbors. No spam, ever. Unsubscribe anytime.</p>
+  </div>
+  <div class="scroll-hint"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<div class="trust">
+  <div class="trust-item">
+    <span class="trust-icon"><i class="fa-solid fa-phone"></i></span>
+    <strong>We called them ourselves</strong>
+    That's right. We actually picked up the phone. Crazy, right?
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon"><i class="fa-solid fa-list-check"></i></span>
+    <strong>We update the list monthly</strong>
+    We keep the list as up-to-date as possible so that you always know where to go!
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon"><i class="fa-regular fa-calendar"></i></span>
+    <strong>Somewhere to go every day!</strong>
+    There are at least a couple spots your kiddos can eat free every single day in York County.
+  </div>
+</div>
+
+<section class="section off">
+  <div class="inner">
+    <span class="section-kicker">What You'll Get</span>
+    <h2>This is the only kids eat free list you'll ever need for York County.</h2>
+    <p>Seriously. We didn't just Google these deals. Well... we tried, but so many were just wrong or totally dead deals and we knew you needed a better resource. Because we also needed a better resource for where to take our own kiddos.</p>
+    <p>So we picked up the phone and actually called all of these places (and a ton more!) to find out the real details. And we got to talk to some pretty cool people along the way. Like Chandler over at Moe's Southwest Grill on Pleasant Hill Rd. in Fort Mill. Y'all seriously go eat there. He's pretty awesome.</p>
+    <p>We heard from a lot of you, too. We've highlighted all the spots that work well for solo parents and those of you with bigger families.</p>
+
+    <!--
+    <p style="font-size:13px;font-weight:600;color:#000;margin:40px 0 14px 0;text-transform:uppercase;letter-spacing:.1em;">Free spots every day</p>
+    <div class="day-pills">
+      <div class="day-pill"><span class="cnt">8</span> spots on Monday</div>
+      <div class="day-pill"><span class="cnt">8</span> spots on Tuesday</div>
+      <div class="day-pill"><span class="cnt">5</span> spots on Wednesday</div>
+      <div class="day-pill"><span class="cnt">3</span> spots on Thursday</div>
+      <div class="day-pill"><span class="cnt">3</span> spots on Friday</div>
+      <div class="day-pill"><span class="cnt">2</span> spots on Saturday</div>
+      <div class="day-pill"><span class="cnt">7</span> spots on Sunday</div>
+      <div class="day-pill"><span class="cnt">3</span> spots every single day</div>
+    </div>
+    -->
+
+    <!-- Free Spots Week Strip -->
+    <div class="day-strip-wrap">
+      <span class="section-kicker">Free spots every day</span>
+      <div class="day-strip">
+        <div class="day-card" data-day="monday"><div class="day-card-name">Mon</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="tuesday"><div class="day-card-name">Tue</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="wednesday"><div class="day-card-name">Wed</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="thursday"><div class="day-card-name">Thu</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="friday"><div class="day-card-name">Fri</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="saturday"><div class="day-card-name">Sat</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+        <div class="day-card" data-day="sunday"><div class="day-card-name">Sun</div><div class="day-card-count">—</div><div class="day-card-label">spots</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="share-block">
+  <div>
+    <p><strong>Know a York County parent who needs this?</strong> Share this page instead of screenshotting it. They'll always have the most up-to-date version of our kids eat free list, and they might just find their new favorite newsletter in the process.</p>
+    <p class="share-note">Know a spot we missed? <a href="https://docs.google.com/forms/d/e/1FAIpQLSchun2HZNAPojRCHjRBljzOSzBNTi7YXDT4NN2-dvvvZyCA-Q/viewform?usp=publish-editor" target="_blank"><span class="wrap-together">Submit it here</span></a>.</p>
+  </div>
+  <button class="share-btn" onclick="shareOrCopy(this)">Share This Page</button>
+</div>
+
+<section class="section" style="padding-top:48px;">
+  <div class="inner">
+    <span class="section-kicker">Wanna Know What Else?</span>
+    <h2>Oh, and there's a free newsletter too.</h2>
+    <p>A couple times a week, Rock Hill &amp; Fort Mill families just like yours get the York County Family Edition newsletter delivered right to their inbox. It's free, it's local, and we may be biased but we think it's pretty great.</p>
+
+    <div class="newsletter-hype">
+      <div class="hype-left">
+        <h3>We are <span style="display:inline-block;background:#fff;color:#1C7FF2;padding:0 5px;font-style:normal;">THE</span> free weekly newsletter for York County families.</h3>
+        <p>Think of us like the personal assistant that lives in your pocket and keeps you in the loop on all the cool stuff happening around you — the best places to eat, events worth showing up for, and the news you actually need to know. All in a short and fun-to-read email a couple times a week.</p>
+      </div>
+      <div class="hype-right">
+        <h3>Every week you get:</h3>
+        <ul>
+          <li>A list of the best family friendly events happening in York County</li>
+          <li>More fun and free things you can do every single weekend</li>
+          <li>The most important school calendar alerts and school news you need to know</li>
+          <li>Deals and discounts that we hear about and think you'll love</li>
+          <li>Exclusive discounts just for our readers</li>
+          <li>And even the chance to save a life with our Furry Friend of the Week!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section off">
+  <div class="inner">
+    <span class="section-kicker">Hear From Our Readers</span>
+    <h2>What families in Rock Hill and Fort Mill are saying.</h2>
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-quote">"I've saved this guide to my phone's home screen. We go out with three kids at least twice a week and this has genuinely saved us money every single month."</div>
+        <div class="testi-who">Sarah M., Fort Mill mom of 3</div>
+      </div>
+      <div class="testi">
+        <div class="testi-quote">"The single parent friendly flags are everything. As a solo dad, the 1-kid-per-adult rule was always killing me. Now I know exactly where to go."</div>
+        <div class="testi-who">Marcus T., Rock Hill dad of 2</div>
+      </div>
+      <div class="testi">
+        <div class="testi-quote">"We moved to Fort Mill six months ago and had no idea where anything was. Family Edition is how we actually found our footing as a family here."</div>
+        <div class="testi-who">Jen and Derek P., new to Fort Mill</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section blue">
+  <div class="inner">
+    <span class="cta-kicker">Still here? Good.</span>
+    <h2>Get the list. Stay for the newsletter.</h2>
+    <p>Drop your email. We'll send the kids eat free list straight to you, and twice a week we'll show up in your inbox with the best stuff happening in York County. Free, always.</p>
+    <div class="form-wrap">
+      <div class="form-row">
+        <input type="email" id="email2" placeholder="Your email address" autocomplete="email" required>
+        <button id="submit-btn2" onclick="handleSubmit('email2', 'submit-btn2', 'message2')">Send Me the List</button>
+      </div>
+      <div id="message2" class="msg-div"></div>
+      <p class="form-legal">By grabbing this totally free list, you're opting in to receive the also totally free York County Family Edition newsletter, written just for you by a couple of your neighbors. No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 <a href="/">Family Edition</a> &nbsp;&middot;&nbsp; <a href="/privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="/tos">Terms of Service</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@familyedition.co">contact@familyedition.co</a></p>
+  <img src="https://assets.cdn.filesafe.space/3jbgNKoHPfHg6AHaWxeh/media/69b60ee80c9f1e3862fdd0ec.png" alt="" class="footer-bird">
+</footer>
+
+<script>
+    function shareOrCopy(btn) {
+        const url = window.location.href;
+        const shareData = {
+            title: "York County's Ultimate Kids Eat Free Guide",
+            text: "30+ places kids eat free in Rock Hill, Fort Mill and beyond. Free, updated monthly.",
+            url: url,
+        };
+        if (navigator.share) {
+            navigator.share(shareData).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(url).then(() => {
+                if (btn) {
+                    const original = btn.textContent;
+                    btn.textContent = 'Link copied!';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        btn.textContent = original;
+                        btn.classList.remove('copied');
+                    }, 2500);
+                }
+            });
+        }
+    }
+    function handleSubmit(emailId, btnId, msgId) {
+        const email = document.getElementById(emailId).value.trim();
+        const btn = document.getElementById(btnId);
+        const msg = document.getElementById(msgId);
+
+        msg.style.display = 'none';
+        msg.className = 'msg-div';
+
+        if (!email) {
+            showMessage(msgId, 'Please enter your email address.', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Subscribing\u2026';
+
+        const apiUrl = `https://api.${window.location.hostname}/subscribe`;
+
+        fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'subscribe', email, list_id: 'york-county', source: 'kids-eat-free' }),
+        })
+        .then(res => res.json().then(body => ({ status: res.status, body })))
+        .then(({ status, body }) => {
+            if (status === 200) {
+                window.location.href = '/thank-you?list=york-county';
+            } else if (status === 409) {
+                showMessage(msgId, 'That address is already subscribed.', 'error');
+            } else if (status === 400) {
+                showMessage(msgId, 'Please enter a valid email address.', 'error');
+            } else {
+                showMessage(msgId, 'Something went wrong. Please try again or contact us at contact@familyedition.co.', 'error');
+            }
+        })
+        .catch(() => {
+            showMessage(msgId, 'Something went wrong. Please try again or contact us at contact@familyedition.co.', 'error');
+        })
+        .finally(() => {
+            btn.disabled = false;
+            btn.textContent = 'Send Me the List';
+        });
+    }
+
+    function showMessage(msgId, text, type) {
+        const msg = document.getElementById(msgId);
+        msg.textContent = text;
+        msg.className = `msg-div ${type}`;
+        msg.style.display = 'block';
+    }
+
+    document.getElementById('email').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleSubmit('email', 'submit-btn', 'message');
+    });
+
+    document.getElementById('email2').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') handleSubmit('email2', 'submit-btn2', 'message2');
+    });
+</script>
+
+<script>
+  fetch('/york-county/kids-eat-free/list/data.json')
+    .then(r => r.json())
+    .then(data => {
+      const counts = {};
+      data.restaurants.forEach(r => {
+        r.days.forEach(day => { counts[day] = (counts[day] || 0) + 1; });
+      });
+      document.querySelectorAll('.day-card[data-day]').forEach(card => {
+        const count = counts[card.dataset.day] || 0;
+        card.querySelector('.day-card-count').textContent = count;
+      });
+    });
+</script>
+
+</body>
+</html>

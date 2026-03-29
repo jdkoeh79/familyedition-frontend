@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're Unsubscribed | Family Edition</title>
+<link rel="stylesheet" href="/assets/styles.css">
+<style>
+body{
+  background:#000;
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 24px;
+  position:relative;
+  overflow-y:auto;
+  text-align:center;
+}
+body::before{
+  content:'';
+  position:fixed;
+  bottom:-100px;left:50%;
+  transform:translateX(-50%);
+  width:800px;height:400px;
+  background:radial-gradient(ellipse,rgba(28,127,242,.25) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.container{position:relative;z-index:1;max-width:480px;width:100%;display:flex;flex-direction:column;flex:1}
+
+.logo{text-align:center}
+.logo img{height:48px}
+
+
+.kicker{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#1C7FF2;
+  display:block;
+  margin-top:40px;
+  animation:fadeUp .5s .3s ease both;
+  opacity:0;
+}
+
+h1{
+  font-size:clamp(28px,5vw,38px);
+  font-weight:700;
+  color:#fff;
+  line-height:1.06;
+  letter-spacing:-.025em;
+  margin:10px auto 0;
+  animation:fadeUp .5s .4s ease both;
+  opacity:0;
+}
+
+.body-copy{
+  font-size:15px;
+  line-height:1.8;
+  color:rgba(255,255,255,0.55);
+  margin:16px auto 0;
+  animation:fadeUp .5s .5s ease both;
+  opacity:0;
+}
+
+/* Feedback form */
+.feedback{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:12px;
+  padding:28px 28px 24px;
+  text-align:left;
+  margin-top:32px;
+  margin-bottom:32px;
+  animation:fadeUp .5s .6s ease both;
+}
+.feedback-title{
+  font-size:13px;line-height:1.7;color:rgba(255,255,255,0.7);
+  margin-bottom:16px;display:block;
+}
+.reasons{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.reason-btn{
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;
+  background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);
+  color:rgba(255,255,255,0.6);border-radius:6px;padding:11px 16px;
+  cursor:pointer;text-align:left;transition:all .15s;
+}
+.reason-btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);color:#fff}
+.reason-btn.selected{background:rgba(28,127,242,0.15);border-color:rgba(28,127,242,0.5);color:#fff}
+.other-input{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:6px;padding:11px 16px;
+  font-family:'Poppins',sans-serif;font-size:13px;color:#fff;
+  resize:none;margin-top:4px;
+  transition:border-color .15s;
+}
+.other-input::placeholder{color:rgba(255,255,255,0.25)}
+.other-input:focus{outline:none;border-color:rgba(28,127,242,0.5)}
+.feedback-submit{
+  width:100%;background:#1C7FF2;color:#fff;border:none;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;
+  padding:12px;border-radius:6px;cursor:pointer;
+  transition:background .15s;margin-top:12px;
+}
+.feedback-submit:hover{background:#1568d4}
+#feedback-msg{display:none;font-size:13px;color:rgba(255,255,255,0.5);text-align:center;margin-top:12px}
+
+/* Confirm state */
+#unsub-state{display:none}
+#confirm-state{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  width:100%;
+  padding-bottom:54px;
+}
+.confirm-text{
+  font-size:15px;
+  line-height:1.8;
+  color:rgba(255,255,255,0.55);
+  margin:40px auto 0;
+  animation:fadeUp .5s .3s ease both;
+  opacity:0;
+}
+.confirm-sub{
+  font-size:13px;
+  line-height:1.7;
+  color:rgba(255,255,255,0.3);
+  margin-top:8px;
+  animation:fadeUp .5s .35s ease both;
+  opacity:0;
+}
+.confirm-btn{
+  width:100%;background:#1C7FF2;color:#fff;border:none;
+  font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;
+  padding:14px;border-radius:6px;cursor:pointer;
+  transition:background .15s;margin-top:24px;
+  display:block;
+  animation:fadeUp .5s .4s ease both;
+  opacity:0;
+  max-width: 280px;
+  margin: 40px auto 0;
+}
+.confirm-btn:hover{background:#1568d4}
+.confirm-stay{
+  display:block;
+  font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.3);
+  text-decoration:none;
+  margin-top:40px;
+  transition:color .15s;
+  animation:fadeUp .5s .45s ease both;
+  opacity:0;
+}
+.confirm-stay:hover{color:#fff}
+.confirm-controls{min-height:148px}
+#confirm-error{
+  display:none;
+  font-size:13px;
+  line-height:1.7;
+  /* color:#f87171; */
+  color: rgba(255,255,255,0.45);
+  margin-top: 32px;
+}
+#confirm-error a{color:#1C7FF2;text-decoration:none;font-weight:600}
+#confirm-error a:hover{text-decoration:underline}
+.spinner{
+  width:28px;height:28px;
+  border:2.5px solid rgba(255,255,255,0.1);
+  border-top-color:#1C7FF2;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  margin:52px auto 0;
+  display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Resubscribe nudge */
+.nudge{
+  animation:fadeUp .5s .7s ease both;
+}
+.nudge p{font-size:13px;color:rgba(255,255,255,0.25);line-height:1.2;}
+.nudge a{
+  font-size:13px;font-weight:600;color:rgba(255,255,255,0.35);
+  text-decoration:none;transition:color .15s;
+}
+.nudge a:hover{color:#fff}
+
+
+@media(max-width:480px){
+  .feedback{padding:22px 18px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div id="confirm-state">
+    <div class="logo">
+      <img src="/assets/FE-Bird-White.png" alt="">
+    </div>
+    <p class="confirm-text">Remove yourself from the <em>Family Edition</em> <span id="list-name">York County</span> newsletter?</p>
+    <p class="confirm-sub">You won't receive any more emails from us.</p>
+    <div class="confirm-controls">
+      <button class="confirm-btn" id="confirm-btn" onclick="doUnsubscribe()">Yes, unsubscribe me</button>
+      <a href="/" class="confirm-stay" id="confirm-stay">Actually, keep me subscribed →</a>
+      <div class="spinner" id="spinner"></div>
+      <p id="confirm-error"></p>
+    </div>
+  </div>
+
+  <div id="unsub-state">
+
+  <div class="logo">
+    <img src="/assets/FE-Bird-White.png" alt="">
+  </div>
+
+  <span class="kicker">You're unsubscribed.</span>
+
+  <h1>We're sad to see you leave the nest.</h1>
+
+  <p class="body-copy">You've been removed from the list and won't hear from us again. No hard feelings, we promise. Your inbox, your rules.</p>
+
+  <div class="feedback">
+    <span class="feedback-title">Mind telling us why? We'd really like to know. It takes two seconds and genuinely helps us get better.</span>
+    <div class="reasons">
+      <button class="reason-btn" onclick="selectReason(this, 'Too many emails')">Too many emails</button>
+      <button class="reason-btn" onclick="selectReason(this, 'Content wasn\'t relevant to me')">Content wasn't relevant to me</button>
+    </div>
+    <textarea class="other-input" id="other-text" rows="3" maxlength="1000" placeholder="Something else..." onfocus="document.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected')); selectedReason = '';"></textarea>
+    <button class="feedback-submit" id="feedback-btn" onclick="submitFeedback()">Tell Us</button>
+    <div id="feedback-msg"></div>
+  </div>
+
+  <div class="nudge">
+    <p>Changed your mind? It happens.</p>
+    <a href="/subscribe">Resubscribe →</a>
+  </div>
+
+  </div><!-- end #unsub-state -->
+
+</div>
+
+<script>
+let selectedReason = '';
+let unsubToken = '';
+let unsubListId = '';
+
+const listParam = new URLSearchParams(window.location.search).get('list') || '';
+const listName = listParam.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+if (listName) document.getElementById('list-name').textContent = listName;
+
+function showError(msg) {
+  document.getElementById('spinner').style.display = 'none';
+  const err = document.getElementById('confirm-error');
+  err.innerHTML = msg;
+  err.style.display = 'block';
+}
+
+function doUnsubscribe() {
+  const token = new URLSearchParams(window.location.search).get('token');
+  document.getElementById('confirm-btn').style.display = 'none';
+  document.getElementById('confirm-stay').style.display = 'none';
+  document.getElementById('spinner').style.display = 'block';
+
+  const apiBase = `https://api.${window.location.hostname}`;
+  fetch(`${apiBase}/subscribe`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: 'unsubscribe', token})
+  })
+  .then(res => res.json().then(data => ({status: res.status, data})))
+  .then(({status, data}) => {
+    if (status === 200 && data.message !== 'Already unsubscribed') {
+      unsubToken = token;
+      unsubListId = data.list_id || '';
+      document.getElementById('confirm-state').style.display = 'none';
+      document.getElementById('unsub-state').style.display = 'block';
+    } else if (status === 200) {
+      showError('You\'re already unsubscribed from this list.');
+    } else if (status === 404) {
+      showError('This unsubscribe link isn\'t valid. It may have already been used.');
+    } else {
+      showError('Something went wrong on our end. Please try again later or contact us directly at <a href="mailto:contact@familyedition.co">contact@familyedition.co</a>.');
+    }
+  })
+  .catch(() => {
+    showError('Something went wrong on our end. Please try again later or contact us directly at <a href="mailto:contact@familyedition.co">contact@familyedition.co</a>.');
+  });
+}
+
+function selectReason(btn, reason) {
+  document.querySelectorAll('.reason-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedReason = reason;
+}
+
+function submitFeedback() {
+  const btn = document.getElementById('feedback-btn');
+  const msg = document.getElementById('feedback-msg');
+  const otherText = document.getElementById('other-text').value.trim().slice(0, 1000);
+  const finalReason = otherText || selectedReason;
+  if (!finalReason) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  const apiBase = `https://api.${window.location.hostname}`;
+  fetch(`${apiBase}/subscribe`, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: 'feedback', token: unsubToken, list_id: unsubListId, reason: finalReason})
+  })
+  .catch(() => {})
+  .finally(() => {
+    document.querySelectorAll('.reason-btn').forEach(b => { b.disabled = true; b.style.opacity = '.4'; });
+    document.getElementById('other-text').disabled = true;
+    btn.style.display = 'none';
+    msg.style.display = 'block';
+    msg.textContent = 'Thanks for the feedback. We appreciate it more than you know.';
+  });
+}
+</script>
+
+</body>
+</html>
